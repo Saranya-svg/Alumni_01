@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlumoraX - User Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2A3B8F;
+            --secondary: #FF6B35;
+            --accent: #00C9B1;
+            --light: #F8F9FA;
+            --dark: #212529;
+            --gray: #6C757D;
+            --light-gray: #E9ECEF;
+            --success: #28A745;
+            --warning: #FFC107;
+            --danger: #DC3545;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .main-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .main-logo .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        
+        .main-logo .logo-icon i {
+            font-size: 24px;
+            color: white;
+        }
+        
+        .main-logo .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 28px;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        
+        .main-logo .logo-text span {
+            color: var(--secondary);
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+            margin-top: 10px;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            text-decoration: none;
+            color: var(--dark);
+            transition: var(--transition);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+        
+        .dropdown-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .page-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .page-title h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1A2A6C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(42, 59, 143, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #E55A2B;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Profile Layout */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 992px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Profile Sidebar */
+        .profile-sidebar {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-name {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-title {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .profile-batch {
+            display: inline-block;
+            background-color: var(--light);
+            color: var(--primary);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+            padding: 1rem 0;
+            border-top: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        /* Profile Content */
+        .profile-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .profile-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .card-header h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .card-header i {
+            color: var(--secondary);
+        }
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .info-item {
+            margin-bottom: 1.2rem;
+        }
+        
+        .info-label {
+            font-weight: 500;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .info-value {
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        
+        /* Skills */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        
+        .skill-tag {
+            background-color: rgba(42, 59, 143, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* Privacy Settings */
+        .privacy-settings {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .privacy-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .privacy-item:last-child {
+            border-bottom: none;
+        }
+        
+        .privacy-info h4 {
+            margin-bottom: 0.3rem;
+            color: var(--dark);
+        }
+        
+        .privacy-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: var(--transition);
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+        
+        /* Edit Profile Form */
+        .form-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .form-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .form-section h2 i {
+            color: var(--secondary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--light);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 59, 143, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Profile Picture Upload */
+        .profile-pic-upload {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-pic-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--light);
+            box-shadow: var(--shadow);
+        }
+        
+        .upload-controls {
+            flex: 1;
+        }
+        
+        .upload-btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--light);
+            border: 2px dashed var(--gray);
+            border-radius: var(--border-radius);
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .upload-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: rgba(42, 59, 143, 0.05);
+        }
+        
+        .upload-hint {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Skills Input */
+        .skills-input-container {
+            position: relative;
+        }
+        
+        .skills-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            background-color: var(--light);
+            min-height: 60px;
+        }
+        
+        .skill-input-tag {
+            display: flex;
+            align-items: center;
+            background-color: rgba(42, 59, 143, 0.1);
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .skill-remove {
+            margin-left: 5px;
+            cursor: pointer;
+            color: var(--danger);
+            font-size: 1rem;
+        }
+        
+        .skill-input {
+            border: none;
+            outline: none;
+            background: transparent;
+            flex: 1;
+            min-width: 100px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .skill-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            z-index: 100;
+            display: none;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .skill-suggestions.show {
+            display: block;
+        }
+        
+        .skill-suggestion {
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .skill-suggestion:hover {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+        
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 5%;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 1rem 5%;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+                width: 100%;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .page-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .profile-pic-upload {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+            }
+        }
+        
+        /* View/Edit Mode Toggle */
+        .view-edit-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .toggle-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--light-gray);
+            background: white;
+            color: var(--gray);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .toggle-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="main-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">Alumora<span>X</span></div>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="directory.html">Directory</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="mentorship.html">Mentorship</a></li>
+                    <li><a href="jobs.html">Jobs</a></li>
+                    <li><a href="profile.html" class="active">Profile</a></li>
+                </ul>
+                
+                <div class="user-menu">
+                    <span class="user-name">Alex Johnson</span>
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                         alt="User Avatar" class="user-avatar" id="user-avatar">
+                    
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <a href="profile.html">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="edit-profile.html">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </a>
+                        <a href="messages.html">
+                            <i class="fas fa-envelope"></i> Messages
+                        </a>
+                        <a href="notifications.html">
+                            <i class="fas fa-bell"></i> Notifications
+                        </a>
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <a href="index.html">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content - Default is Profile View -->
+    <main class="main-content" id="main-content">
+        <!-- View/Edit Toggle -->
+        <div class="view-edit-toggle">
+            <button class="toggle-btn active" id="view-toggle">View Profile</button>
+            <button class="toggle-btn" id="edit-toggle">Edit Profile</button>
+        </div>
+        
+        <!-- Profile View Page -->
+        <div id="profile-view" style="display: block;">
+            <div class="page-title">
+                <h1>My Profile</h1>
+                <a href="#edit" class="btn btn-primary" id="edit-profile-btn">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </a>
+            </div>
+            
+            <div class="profile-container">
+                <!-- Profile Sidebar -->
+                <aside class="profile-sidebar">
+                    <div class="profile-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" 
+                             alt="Profile Picture" class="profile-avatar" id="profile-avatar">
+                        <h2 class="profile-name">Alex Johnson</h2>
+                        <p class="profile-title">Senior Software Engineer at TechCorp</p>
+                        <span class="profile-batch">Class of 2015</span>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">127</span>
+                            <span class="stat-label">Connections</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Mentees</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">23</span>
+                            <span class="stat-label">Events</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-share-alt"></i> Share Profile
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-download"></i> Export Profile
+                        </button>
+                    </div>
+                </aside>
+                
+                <!-- Profile Content -->
+                <div class="profile-content">
+                    <!-- Personal Information -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-user"></i> Personal Information</h2>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Full Name</div>
+                                <div class="info-value">Alex Michael Johnson</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Date of Birth</div>
+                                <div class="info-value">March 15, 1993</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Gender</div>
+                                <div class="info-value">Male</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Nationality</div>
+                                <div class="info-value">American</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Contact Email</div>
+                                <div class="info-value">alex.johnson@email.com</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Phone Number</div>
+                                <div class="info-value">+1 (555) 123-4567</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Location</div>
+                                <div class="info-value">San Francisco, CA, USA</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Website</div>
+                                <div class="info-value">www.alexjohnson.dev</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Education Details -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Institution</div>
+                                <div class="info-value">Stanford University</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Degree</div>
+                                <div class="info-value">Master of Science in Computer Science</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Graduation Year</div>
+                                <div class="info-value">2015</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Department</div>
+                                <div class="info-value">Computer Science</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Major</div>
+                                <div class="info-value">Artificial Intelligence</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">GPA</div>
+                                <div class="info-value">3.8/4.0</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Activities</div>
+                                <div class="info-value">Tech Club President, Varsity Tennis</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Thesis</div>
+                                <div class="info-value">"Machine Learning Applications in Healthcare"</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Professional Details -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-briefcase"></i> Professional Career</h2>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Current Position</div>
+                                <div class="info-value">Senior Software Engineer</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Company</div>
+                                <div class="info-value">TechCorp Inc.</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Industry</div>
+                                <div class="info-value">Technology & Software</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Experience</div>
+                                <div class="info-value">8 years</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Specialization</div>
+                                <div class="info-value">Machine Learning, Cloud Computing</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Previous Companies</div>
+                                <div class="info-value">Google, Microsoft, Amazon</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">LinkedIn</div>
+                                <div class="info-value">linkedin.com/in/alexjohnson</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">GitHub</div>
+                                <div class="info-value">github.com/alexjohnson</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Skills & Interests -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-star"></i> Skills & Interests</h2>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Technical Skills</div>
+                            <div class="skills-list" id="skills-list">
+                                <!-- Skills will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="info-item" style="margin-top: 1.5rem;">
+                            <div class="info-label">Interests & Hobbies</div>
+                            <div class="skills-list" id="interests-list">
+                                <!-- Interests will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="info-item" style="margin-top: 1.5rem;">
+                            <div class="info-label">Mentoring Availability</div>
+                            <div class="info-value" style="color: var(--success);">
+                                <i class="fas fa-check-circle"></i> Available for mentoring
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Privacy Settings -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-lock"></i> Profile Visibility Settings</h2>
+                        </div>
+                        <div class="privacy-settings">
+                            <div class="privacy-item">
+                                <div class="privacy-info">
+                                    <h4>Profile Visibility</h4>
+                                    <p>Control who can view your profile</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="profile-visibility" checked>
+                                    <label for="profile-visibility" class="toggle-slider"></label>
+                                </div>
+                            </div>
+                            <div class="privacy-item">
+                                <div class="privacy-info">
+                                    <h4>Contact Information</h4>
+                                    <p>Show your contact details to connections</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="contact-visibility" checked>
+                                    <label for="contact-visibility" class="toggle-slider"></label>
+                                </div>
+                            </div>
+                            <div class="privacy-item">
+                                <div class="privacy-info">
+                                    <h4>Search Visibility</h4>
+                                    <p>Allow your profile to appear in search results</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="search-visibility" checked>
+                                    <label for="search-visibility" class="toggle-slider"></label>
+                                </div>
+                            </div>
+                            <div class="privacy-item">
+                                <div class="privacy-info">
+                                    <h4>Activity Status</h4>
+                                    <p>Show when you're online</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="activity-visibility">
+                                    <label for="activity-visibility" class="toggle-slider"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Edit Profile Page -->
+        <div id="profile-edit" style="display: none;">
+            <div class="page-title">
+                <h1>Edit Profile</h1>
+                <button class="btn btn-secondary" id="save-profile-btn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+            
+            <div class="form-container">
+                <!-- Profile Picture Upload -->
+                <div class="form-section">
+                    <h2><i class="fas fa-camera"></i> Profile Picture</h2>
+                    <div class="profile-pic-upload">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" 
+                             alt="Profile Picture Preview" class="profile-pic-preview" id="profile-pic-preview">
+                        <div class="upload-controls">
+                            <div class="upload-btn" id="upload-trigger">
+                                <i class="fas fa-cloud-upload-alt"></i> Upload New Photo
+                            </div>
+                            <input type="file" id="profile-pic-input" accept="image/*" style="display: none;">
+                            <p class="upload-hint">Recommended: Square image, at least 400x400 pixels, JPG or PNG format.</p>
+                            <button type="button" class="btn btn-outline" id="remove-photo-btn" style="margin-top: 1rem;">
+                                <i class="fas fa-trash"></i> Remove Photo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h2><i class="fas fa-user"></i> Personal Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-first-name" class="form-label">First Name</label>
+                            <input type="text" id="edit-first-name" class="form-control" value="Alex">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-middle-name" class="form-label">Middle Name</label>
+                            <input type="text" id="edit-middle-name" class="form-control" value="Michael">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-last-name" class="form-label">Last Name</label>
+                            <input type="text" id="edit-last-name" class="form-control" value="Johnson">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-dob" class="form-label">Date of Birth</label>
+                            <input type="date" id="edit-dob" class="form-control" value="1993-03-15">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-gender" class="form-label">Gender</label>
+                            <select id="edit-gender" class="form-control">
+                                <option value="male" selected>Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-nationality" class="form-label">Nationality</label>
+                            <input type="text" id="edit-nationality" class="form-control" value="American">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-location" class="form-label">Location</label>
+                            <input type="text" id="edit-location" class="form-control" value="San Francisco, CA, USA">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h2><i class="fas fa-address-book"></i> Contact Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-email" class="form-label">Email Address</label>
+                            <input type="email" id="edit-email" class="form-control" value="alex.johnson@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="edit-phone" class="form-control" value="+1 (555) 123-4567">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-website" class="form-label">Website</label>
+                        <input type="url" id="edit-website" class="form-control" value="www.alexjohnson.dev">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-linkedin" class="form-label">LinkedIn Profile</label>
+                            <input type="url" id="edit-linkedin" class="form-control" value="linkedin.com/in/alexjohnson">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-github" class="form-label">GitHub Profile</label>
+                            <input type="url" id="edit-github" class="form-control" value="github.com/alexjohnson">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Education Details -->
+                <div class="form-section">
+                    <h2><i class="fas fa-graduation-cap"></i> Education Details</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-institution" class="form-label">Institution</label>
+                            <input type="text" id="edit-institution" class="form-control" value="Stanford University">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-degree" class="form-label">Degree</label>
+                            <input type="text" id="edit-degree" class="form-control" value="Master of Science in Computer Science">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-graduation-year" class="form-label">Graduation Year</label>
+                            <select id="edit-graduation-year" class="form-control">
+                                <option value="2015" selected>2015</option>
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-department" class="form-label">Department</label>
+                            <input type="text" id="edit-department" class="form-control" value="Computer Science">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-major" class="form-label">Major/Specialization</label>
+                            <input type="text" id="edit-major" class="form-control" value="Artificial Intelligence">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-gpa" class="form-label">GPA</label>
+                            <input type="text" id="edit-gpa" class="form-control" value="3.8">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-activities" class="form-label">Activities & Achievements</label>
+                        <textarea id="edit-activities" class="form-control">Tech Club President, Varsity Tennis, Dean's List 2013-2015</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-thesis" class="form-label">Thesis/Research</label>
+                        <textarea id="edit-thesis" class="form-control">"Machine Learning Applications in Healthcare: A Comprehensive Study of Predictive Analytics in Patient Diagnosis and Treatment Planning"</textarea>
+                    </div>
+                </div>
+                
+                <!-- Professional Details -->
+                <div class="form-section">
+                    <h2><i class="fas fa-briefcase"></i> Professional Details</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-current-position" class="form-label">Current Position</label>
+                            <input type="text" id="edit-current-position" class="form-control" value="Senior Software Engineer">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-company" class="form-label">Company</label>
+                            <input type="text" id="edit-company" class="form-control" value="TechCorp Inc.">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-industry" class="form-label">Industry</label>
+                            <select id="edit-industry" class="form-control">
+                                <option value="technology" selected>Technology & Software</option>
+                                <option value="finance">Finance</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="education">Education</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="retail">Retail</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-experience" class="form-label">Years of Experience</label>
+                            <input type="number" id="edit-experience" class="form-control" value="8" min="0" max="50">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-specialization" class="form-label">Specialization/Expertise</label>
+                        <textarea id="edit-specialization" class="form-control">Machine Learning, Artificial Intelligence, Cloud Computing, Full-Stack Development, Data Science</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-previous-companies" class="form-label">Previous Companies</label>
+                        <textarea id="edit-previous-companies" class="form-control">Google (Software Engineer, 2015-2017)
+Microsoft (Senior Developer, 2017-2019)
+Amazon (Lead Engineer, 2019-2021)</textarea>
+                    </div>
+                </div>
+                
+                <!-- Skills & Interests -->
+                <div class="form-section">
+                    <h2><i class="fas fa-star"></i> Skills & Interests</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Technical Skills</label>
+                        <div class="skills-input-container">
+                            <div class="skills-input" id="skills-input-container">
+                                <!-- Skill tags will be added here by JavaScript -->
+                            </div>
+                            <input type="text" class="skill-input" id="skill-input" placeholder="Add a skill and press Enter">
+                            <div class="skill-suggestions" id="skill-suggestions">
+                                <!-- Suggestions will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Interests & Hobbies</label>
+                        <div class="skills-input-container">
+                            <div class="skills-input" id="interests-input-container">
+                                <!-- Interest tags will be added here by JavaScript -->
+                            </div>
+                            <input type="text" class="skill-input" id="interest-input" placeholder="Add an interest and press Enter">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-mentoring" class="form-label">Mentoring Availability</label>
+                        <select id="edit-mentoring" class="form-control">
+                            <option value="available" selected>Available for mentoring</option>
+                            <option value="limited">Limited availability</option>
+                            <option value="not-available">Not available at this time</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Privacy Controls -->
+                <div class="form-section">
+                    <h2><i class="fas fa-lock"></i> Privacy Controls</h2>
+                    
+                    <div class="privacy-settings">
+                        <div class="privacy-item">
+                            <div class="privacy-info">
+                                <h4>Profile Visibility</h4>
+                                <p>Control who can view your profile</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="edit-profile-visibility" checked>
+                                <label for="edit-profile-visibility" class="toggle-slider"></label>
+                            </div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-info">
+                                <h4>Contact Information</h4>
+                                <p>Show your contact details to connections</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="edit-contact-visibility" checked>
+                                <label for="edit-contact-visibility" class="toggle-slider"></label>
+                            </div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-info">
+                                <h4>Search Visibility</h4>
+                                <p>Allow your profile to appear in search results</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="edit-search-visibility" checked>
+                                <label for="edit-search-visibility" class="toggle-slider"></label>
+                            </div>
+                        </div>
+                        <div class="privacy-item">
+                            <div class="privacy-info">
+                                <h4>Activity Status</h4>
+                                <p>Show when you're online</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="edit-activity-visibility">
+                                <label for="edit-activity-visibility" class="toggle-slider"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="cancel-edit-btn">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary" id="save-changes-btn">
+                        <i class="fas fa-save"></i> Save All Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms & Conditions</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#help">Help Center</a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 AlumoraX Alumni Network. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const userAvatar = document.getElementById('user-avatar');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+        const viewToggle = document.getElementById('view-toggle');
+        const editToggle = document.getElementById('edit-toggle');
+        const profileView = document.getElementById('profile-view');
+        const profileEdit = document.getElementById('profile-edit');
+        const editProfileBtn = document.getElementById('edit-profile-btn');
+        const cancelEditBtn = document.getElementById('cancel-edit-btn');
+        const saveChangesBtn = document.getElementById('save-changes-btn');
+        const saveProfileBtn = document.getElementById('save-profile-btn');
+        
+        // Profile Picture Upload
+        const profilePicPreview = document.getElementById('profile-pic-preview');
+        const uploadTrigger = document.getElementById('upload-trigger');
+        const profilePicInput = document.getElementById('profile-pic-input');
+        const removePhotoBtn = document.getElementById('remove-photo-btn');
+        const profileAvatar = document.getElementById('profile-avatar');
+        
+        // Skills Data
+        const defaultSkills = ['JavaScript', 'Python', 'React', 'Node.js', 'Machine Learning', 'AWS', 'Docker', 'Kubernetes', 'TensorFlow', 'Data Analysis'];
+        const defaultInterests = ['Technology', 'AI Research', 'Mentoring', 'Photography', 'Hiking', 'Reading', 'Tennis', 'Travel'];
+        const skillSuggestions = ['JavaScript', 'Python', 'React', 'Angular', 'Vue.js', 'Node.js', 'Express.js', 'Django', 'Flask', 'Ruby on Rails', 'PHP', 'Java', 'C#', 'C++', 'Swift', 'Kotlin', 'Go', 'Rust', 'TypeScript', 'HTML/CSS', 'Sass', 'Bootstrap', 'Tailwind CSS', 'Webpack', 'Babel', 'Git', 'GitHub', 'GitLab', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'Google Cloud', 'Firebase', 'MongoDB', 'PostgreSQL', 'MySQL', 'Redis', 'GraphQL', 'REST APIs', 'GraphQL', 'WebSockets', 'Jest', 'Mocha', 'Chai', 'Cypress', 'Selenium', 'Jenkins', 'Travis CI', 'CircleCI', 'Agile', 'Scrum', 'Kanban', 'UI/UX Design', 'Figma', 'Adobe XD', 'Sketch', 'Photoshop', 'Illustrator', 'Machine Learning', 'Deep Learning', 'Natural Language Processing', 'Computer Vision', 'Data Science', 'Big Data', 'Hadoop', 'Spark', 'Tableau', 'Power BI', 'Blockchain', 'Cryptocurrency', 'Cybersecurity', 'Ethical Hacking', 'DevOps', 'CI/CD', 'Microservices', 'Serverless', 'Linux', 'Bash Scripting'];
+        
+        // User Dropdown
+        userAvatar.addEventListener('click', () => {
+            dropdownMenu.classList.toggle('show');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!userAvatar.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                dropdownMenu.classList.remove('show');
+            }
+        });
+        
+        // View/Edit Toggle
+        viewToggle.addEventListener('click', () => {
+            viewToggle.classList.add('active');
+            editToggle.classList.remove('active');
+            profileView.style.display = 'block';
+            profileEdit.style.display = 'none';
+        });
+        
+        editToggle.addEventListener('click', () => {
+            editToggle.classList.add('active');
+            viewToggle.classList.remove('active');
+            profileView.style.display = 'none';
+            profileEdit.style.display = 'block';
+            populateEditForm();
+        });
+        
+        editProfileBtn.addEventListener('click', () => {
+            editToggle.click();
+        });
+        
+        cancelEditBtn.addEventListener('click', () => {
+            viewToggle.click();
+        });
+        
+        // Populate Skills and Interests
+        function populateSkillsAndInterests() {
+            const skillsList = document.getElementById('skills-list');
+            const interestsList = document.getElementById('interests-list');
+            
+            // Clear existing content
+            skillsList.innerHTML = '';
+            interestsList.innerHTML = '';
+            
+            // Add skills
+            defaultSkills.forEach(skill => {
+                const skillTag = document.createElement('span');
+                skillTag.className = 'skill-tag';
+                skillTag.textContent = skill;
+                skillsList.appendChild(skillTag);
+            });
+            
+            // Add interests
+            defaultInterests.forEach(interest => {
+                const interestTag = document.createElement('span');
+                interestTag.className = 'skill-tag';
+                interestTag.textContent = interest;
+                interestsList.appendChild(interestTag);
+            });
+        }
+        
+        // Profile Picture Upload
+        uploadTrigger.addEventListener('click', () => {
+            profilePicInput.click();
+        });
+        
+        profilePicInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    profilePicPreview.src = event.target.result;
+                    profileAvatar.src = event.target.result;
+                    userAvatar.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        removePhotoBtn.addEventListener('click', () => {
+            const defaultAvatar = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80';
+            profilePicPreview.src = defaultAvatar;
+            profileAvatar.src = defaultAvatar;
+            userAvatar.src = defaultAvatar;
+            profilePicInput.value = '';
+        });
+        
+        // Skills Input Management
+        const skillsInputContainer = document.getElementById('skills-input-container');
+        const skillInput = document.getElementById('skill-input');
+        const skillSuggestionsContainer = document.getElementById('skill-suggestions');
+        const interestsInputContainer = document.getElementById('interests-input-container');
+        const interestInput = document.getElementById('interest-input');
+        
+        let currentSkills = [...defaultSkills];
+        let currentInterests = [...defaultInterests];
+        
+        function populateEditForm() {
+            // Populate skills input
+            skillsInputContainer.innerHTML = '';
+            currentSkills.forEach(skill => {
+                addSkillTag(skill, skillsInputContainer);
+            });
+            
+            // Populate interests input
+            interestsInputContainer.innerHTML = '';
+            currentInterests.forEach(interest => {
+                addSkillTag(interest, interestsInputContainer, true);
+            });
+            
+            // Populate skill suggestions
+            skillSuggestionsContainer.innerHTML = '';
+            skillSuggestions.forEach(skill => {
+                if (!currentSkills.includes(skill)) {
+                    const suggestion = document.createElement('div');
+                    suggestion.className = 'skill-suggestion';
+                    suggestion.textContent = skill;
+                    suggestion.addEventListener('click', () => {
+                        addSkill(skill);
+                        skillSuggestionsContainer.classList.remove('show');
+                        skillInput.value = '';
+                    });
+                    skillSuggestionsContainer.appendChild(suggestion);
+                }
+            });
+        }
+        
+        function addSkillTag(skill, container, isInterest = false) {
+            const skillTag = document.createElement('div');
+            skillTag.className = 'skill-input-tag';
+            skillTag.innerHTML = `
+                ${skill}
+                <span class="skill-remove" data-skill="${skill}" data-type="${isInterest ? 'interest' : 'skill'}">
+                    <i class="fas fa-times"></i>
+                </span>
+            `;
+            container.insertBefore(skillTag, skillInput);
+            
+            // Add remove functionality
+            const removeBtn = skillTag.querySelector('.skill-remove');
+            removeBtn.addEventListener('click', () => {
+                if (isInterest) {
+                    currentInterests = currentInterests.filter(i => i !== skill);
+                } else {
+                    currentSkills = currentSkills.filter(s => s !== skill);
+                }
+                skillTag.remove();
+            });
+        }
+        
+        function addSkill(skill) {
+            if (skill && !currentSkills.includes(skill)) {
+                currentSkills.push(skill);
+                addSkillTag(skill, skillsInputContainer);
+            }
+        }
+        
+        function addInterest(interest) {
+            if (interest && !currentInterests.includes(interest)) {
+                currentInterests.push(interest);
+                addSkillTag(interest, interestsInputContainer, true);
+            }
+        }
+        
+        // Skill input
+        skillInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && skillInput.value.trim()) {
+                e.preventDefault();
+                addSkill(skillInput.value.trim());
+                skillInput.value = '';
+                skillSuggestionsContainer.classList.remove('show');
+            } else if (skillInput.value.trim()) {
+                skillSuggestionsContainer.classList.add('show');
+            } else {
+                skillSuggestionsContainer.classList.remove('show');
+            }
+        });
+        
+        skillInput.addEventListener('input', () => {
+            if (skillInput.value.trim()) {
+                skillSuggestionsContainer.classList.add('show');
+                
+                // Filter suggestions
+                const searchTerm = skillInput.value.toLowerCase();
+                const suggestions = skillSuggestionsContainer.querySelectorAll('.skill-suggestion');
+                
+                suggestions.forEach(suggestion => {
+                    const text = suggestion.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        suggestion.style.display = 'block';
+                    } else {
+                        suggestion.style.display = 'none';
+                    }
+                });
+            } else {
+                skillSuggestionsContainer.classList.remove('show');
+            }
+        });
+        
+        // Interest input
+        interestInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && interestInput.value.trim()) {
+                e.preventDefault();
+                addInterest(interestInput.value.trim());
+                interestInput.value = '';
+            }
+        });
+        
+        // Close suggestions when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!skillInput.contains(e.target) && !skillSuggestionsContainer.contains(e.target)) {
+                skillSuggestionsContainer.classList.remove('show');
+            }
+        });
+        
+        // Populate graduation year dropdown
+        function populateGraduationYears() {
+            const select = document.getElementById('edit-graduation-year');
+            const currentYear = new Date().getFullYear();
+            
+            // Clear existing options except the first one
+            while (select.options.length > 1) {
+                select.remove(1);
+            }
+            
+            // Add years from 2000 to current year + 5
+            for (let year = 2000; year <= currentYear + 5; year++) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                select.appendChild(option);
+            }
+        }
+        
+        // Save Changes
+        saveChangesBtn.addEventListener('click', () => {
+            // Collect form data
+            const formData = {
+                firstName: document.getElementById('edit-first-name').value,
+                middleName: document.getElementById('edit-middle-name').value,
+                lastName: document.getElementById('edit-last-name').value,
+                dob: document.getElementById('edit-dob').value,
+                gender: document.getElementById('edit-gender').value,
+                nationality: document.getElementById('edit-nationality').value,
+                location: document.getElementById('edit-location').value,
+                email: document.getElementById('edit-email').value,
+                phone: document.getElementById('edit-phone').value,
+                website: document.getElementById('edit-website').value,
+                linkedin: document.getElementById('edit-linkedin').value,
+                github: document.getElementById('edit-github').value,
+                institution: document.getElementById('edit-institution').value,
+                degree: document.getElementById('edit-degree').value,
+                graduationYear: document.getElementById('edit-graduation-year').value,
+                department: document.getElementById('edit-department').value,
+                major: document.getElementById('edit-major').value,
+                gpa: document.getElementById('edit-gpa').value,
+                activities: document.getElementById('edit-activities').value,
+                thesis: document.getElementById('edit-thesis').value,
+                currentPosition: document.getElementById('edit-current-position').value,
+                company: document.getElementById('edit-company').value,
+                industry: document.getElementById('edit-industry').value,
+                experience: document.getElementById('edit-experience').value,
+                specialization: document.getElementById('edit-specialization').value,
+                previousCompanies: document.getElementById('edit-previous-companies').value,
+                mentoring: document.getElementById('edit-mentoring').value,
+                skills: currentSkills,
+                interests: currentInterests,
+                privacy: {
+                    profileVisibility: document.getElementById('edit-profile-visibility').checked,
+                    contactVisibility: document.getElementById('edit-contact-visibility').checked,
+                    searchVisibility: document.getElementById('edit-search-visibility').checked,
+                    activityVisibility: document.getElementById('edit-activity-visibility').checked
+                }
+            };
+            
+            // Simulate saving to server
+            const saveBtn = saveChangesBtn;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            saveBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Update profile view with new data
+                updateProfileView(formData);
+                
+                // Show success message
+                alert('Profile updated successfully!');
+                
+                // Switch back to view mode
+                viewToggle.click();
+                
+                // Reset button
+                saveBtn.innerHTML = '<i class="fas fa-save"></i> Save All Changes';
+                saveBtn.disabled = false;
+            }, 1500);
+        });
+        
+        // Save from profile view button
+        saveProfileBtn.addEventListener('click', () => {
+            // This would save any changes made in view mode
+            // For now, just show a message
+            const saveBtn = saveProfileBtn;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            saveBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Profile changes saved!');
+                saveBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+                saveBtn.disabled = false;
+            }, 1000);
+        });
+        
+        // Update profile view with form data
+        function updateProfileView(data) {
+            // Update name
+            document.querySelector('.profile-name').textContent = `${data.firstName} ${data.lastName}`;
+            document.querySelector('.user-name').textContent = `${data.firstName} ${data.lastName}`;
+            
+            // Update profile details
+            document.querySelector('.profile-title').textContent = `${data.currentPosition} at ${data.company}`;
+            document.querySelector('.profile-batch').textContent = `Class of ${data.graduationYear}`;
+            
+            // Update skills and interests in view mode
+            defaultSkills.length = 0;
+            defaultSkills.push(...data.skills);
+            
+            defaultInterests.length = 0;
+            defaultInterests.push(...data.interests);
+            
+            populateSkillsAndInterests();
+            
+            // Update privacy toggles in view mode
+            document.getElementById('profile-visibility').checked = data.privacy.profileVisibility;
+            document.getElementById('contact-visibility').checked = data.privacy.contactVisibility;
+            document.getElementById('search-visibility').checked = data.privacy.searchVisibility;
+            document.getElementById('activity-visibility').checked = data.privacy.activityVisibility;
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            populateSkillsAndInterests();
+            populateGraduationYears();
+            populateEditForm();
+        });
+    </script>
+</body>
+</html>

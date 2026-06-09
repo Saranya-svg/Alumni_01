@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlumoraX - Mentorship, Jobs & Events</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2A3B8F;
+            --secondary: #FF6B35;
+            --accent: #00C9B1;
+            --light: #F8F9FA;
+            --dark: #212529;
+            --gray: #6C757D;
+            --light-gray: #E9ECEF;
+            --success: #28A745;
+            --warning: #FFC107;
+            --danger: #DC3545;
+            --info: #17A2B8;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .main-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .main-logo .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        
+        .main-logo .logo-icon i {
+            font-size: 24px;
+            color: white;
+        }
+        
+        .main-logo .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 28px;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        
+        .main-logo .logo-text span {
+            color: var(--secondary);
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+            margin-top: 10px;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1A2A6C 100%);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 0 5% 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* Page Tabs */
+        .page-tabs {
+            display: flex;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 1.2rem;
+            background-color: white;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab:hover {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            background-color: rgba(42, 59, 143, 0.05);
+        }
+        
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1A2A6C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(42, 59, 143, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #E55A2B;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-light {
+            background-color: var(--light-gray);
+            color: var(--dark);
+        }
+        
+        .btn-light:hover {
+            background-color: #DEE2E6;
+        }
+        
+        /* Cards */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-subtitle {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+            flex: 1;
+        }
+        
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-icon {
+            color: var(--secondary);
+            margin-right: 0.8rem;
+            margin-top: 0.2rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .info-text {
+            font-size: 0.95rem;
+            color: var(--dark);
+            flex: 1;
+        }
+        
+        .info-label {
+            font-weight: 500;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+        
+        .card-footer {
+            padding: 1rem 1.5rem;
+            background-color: var(--light);
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--warning);
+        }
+        
+        .status-approved {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+        
+        .status-rejected {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+        
+        .status-open {
+            background-color: rgba(0, 201, 177, 0.1);
+            color: var(--accent);
+        }
+        
+        .status-closed {
+            background-color: rgba(108, 117, 125, 0.1);
+            color: var(--gray);
+        }
+        
+        /* Tags */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tag {
+            background-color: rgba(42, 59, 143, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Forms */
+        .form-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .form-header h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .form-header h2 i {
+            color: var(--secondary);
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+        }
+        
+        .form-section h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--light);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 59, 143, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Registration Options */
+        .registration-options {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .reg-option {
+            flex: 1;
+            text-align: center;
+            padding: 2rem;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            background-color: white;
+        }
+        
+        .reg-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .reg-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(42, 59, 143, 0.05);
+        }
+        
+        .reg-option i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .reg-option h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .reg-option p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Matching System */
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 992px) {
+            .matching-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .matching-sidebar {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+        
+        .matching-profile {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .matching-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid var(--primary);
+        }
+        
+        .match-percentage {
+            display: inline-block;
+            background-color: var(--success);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        .match-reasons {
+            margin-top: 1.5rem;
+        }
+        
+        .match-reason {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        .match-reason i {
+            color: var(--success);
+            margin-right: 0.8rem;
+        }
+        /* Calendar */
+        .calendar-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .calendar-day {
+            text-align: center;
+            padding: 0.5rem;
+            font-weight: 500;
+            color: var(--gray);
+        }
+        
+        .calendar-date {
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .calendar-date:hover:not(.disabled):not(.selected) {
+            background-color: var(--light);
+        }
+        
+        .calendar-date.selected {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .calendar-date.disabled {
+            color: var(--light-gray);
+            cursor: not-allowed;
+        }
+        
+        .calendar-date.has-event {
+            position: relative;
+        }
+        
+        .calendar-date.has-event::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .time-slot {
+            padding: 0.8rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .time-slot:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .time-slot.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Job Post Form */
+        .job-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Event Categories */
+        .event-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .event-category {
+            padding: 0.8rem 1.5rem;
+            background-color: white;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .event-category:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .event-category.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Registration Steps */
+        .registration-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .registration-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--light-gray);
+            z-index: 1;
+        }
+        
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            border: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: 600;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        
+        .step.active .step-circle {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        
+        .step.completed .step-circle {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--light-gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state p {
+            color: var(--gray);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 5%;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 1rem 5%;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+                width: 100%;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .page-tabs {
+                flex-direction: column;
+            }
+            
+            .registration-options {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+            }
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            display: none;
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            color: var(--danger);
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            background-color: var(--light);
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="main-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">Alumora<span>X</span></div>
+            </a>
+            
+            <div class="nav-container">
+                <ul class="nav-links">
+                    <li><a href="alum.html">Home</a></li>
+                    <li><a href="directory.html">Directory</a></li>
+                    <li><a href="mentor.html" class="active">Mentorship</a></li>
+                    <li><a href="mentor.html">Jobs</a></li>
+                    <li><a href="mentor.html">Events</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+                
+                <div class="user-menu">
+                    <span class="user-name">Alex Johnson</span>
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                         alt="User Avatar" class="user-avatar" id="user-avatar">
+                    
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <a href="profile.html">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="edit-profile.html">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </a>
+                        <a href="messages.html">
+                            <i class="fas fa-envelope"></i> Messages
+                        </a>
+                        <a href="notifications.html">
+                            <i class="fas fa-bell"></i> Notifications
+                        </a>
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <a href="index.html">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Mentorship, Jobs & Events</h1>
+        <p>Connect with mentors, discover career opportunities, and participate in alumni events and reunions.</p>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Tabs -->
+        <div class="page-tabs">
+            <button class="tab active" data-tab="mentorship">Mentorship</button>
+            <button class="tab" data-tab="jobs">Job Opportunities</button>
+            <button class="tab" data-tab="events">Events & Reunions</button>
+            <button class="tab" data-tab="event-registration">Event Registration</button>
+        </div>
+        
+        <!-- Mentorship Tab -->
+        <div id="mentorship-tab" class="tab-content active">
+            <!-- Mentor/Mentee Registration -->
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fas fa-hands-helping"></i> Mentor/Mentee Registration</h2>
+                    <p>Join our mentorship program either as a mentor to guide others or as a mentee to receive guidance.</p>
+                </div>
+                
+                <div class="registration-options">
+                    <div class="reg-option selected" id="mentor-option">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Become a Mentor</h3>
+                        <p>Share your knowledge and experience to guide fellow alumni and students</p>
+                    </div>
+                    <div class="reg-option" id="mentee-option">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>Become a Mentee</h3>
+                        <p>Receive guidance from experienced alumni in your field of interest</p>
+                    </div>
+                </div>
+                
+                <form id="mentorship-registration-form">
+                    <input type="hidden" id="registration-type" value="mentor">
+                    
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mentor-field" class="form-label">Primary Field/Industry</label>
+                                <input type="text" id="mentor-field" class="form-control" placeholder="e.g., Software Engineering, Finance, Healthcare">
+                            </div>
+                            <div class="form-group">
+                                <label for="mentor-experience" class="form-label">Years of Experience</label>
+                                <input type="number" id="mentor-experience" class="form-control" placeholder="e.g., 8">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mentor-expertise" class="form-label">Areas of Expertise</label>
+                            <textarea id="mentor-expertise" class="form-control" placeholder="List your areas of expertise (comma separated)"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Mentorship Preferences</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mentorship-focus" class="form-label">Mentorship Focus Areas</label>
+                                <select id="mentorship-focus" class="form-control" multiple style="height: 120px;">
+                                    <option value="career-guidance">Career Guidance</option>
+                                    <option value="skill-development">Skill Development</option>
+                                    <option value="networking">Networking</option>
+                                    <option value="interview-prep">Interview Preparation</option>
+                                    <option value="leadership">Leadership Development</option>
+                                    <option value="work-life-balance">Work-Life Balance</option>
+                                    <option value="entrepreneurship">Entrepreneurship</option>
+                                    <option value="industry-insights">Industry Insights</option>
+                                </select>
+                                <small class="form-text">Hold Ctrl/Cmd to select multiple options</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="availability" class="form-label">Availability</label>
+                                <select id="availability" class="form-control">
+                                    <option value="flexible">Flexible</option>
+                                    <option value="weekends">Weekends Only</option>
+                                    <option value="evenings">Evenings Only</option>
+                                    <option value="limited">Limited Availability</option>
+                                </select>
+                                
+                                <label for="time-commitment" class="form-label" style="margin-top: 1rem;">Time Commitment (hours per month)</label>
+                                <input type="number" id="time-commitment" class="form-control" value="4" min="1" max="20">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Additional Information</h3>
+                        <div class="form-group">
+                            <label for="mentorship-goals" class="form-label">Goals for Mentorship Program</label>
+                            <textarea id="mentorship-goals" class="form-control" placeholder="What do you hope to achieve through this mentorship?"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-light" id="cancel-registration">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check"></i> Register for Mentorship
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Mentor Matching System -->
+            <div class="section-header">
+                <h2>Find Your Perfect Match</h2>
+                <button class="btn btn-outline" id="refresh-matches">
+                    <i class="fas fa-sync-alt"></i> Refresh Matches
+                </button>
+            </div>
+            
+            <div class="matching-container">
+                <div class="matching-sidebar">
+                    <div class="matching-profile">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b786d4d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Sarah Chen" class="matching-avatar">
+                        <h4>Sarah Chen</h4>
+                        <p class="card-subtitle">Product Manager at Innovate Labs</p>
+                        <div class="match-percentage">92% Match</div>
+                    </div>
+                    
+                    <div class="match-reasons">
+                        <h4>Why This Match?</h4>
+                        <div class="match-reason">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Same industry (Technology)</span>
+                        </div>
+                        <div class="match-reason">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Similar career goals</span>
+                        </div>
+                        <div class="match-reason">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Complementary skills</span>
+                        </div>
+                        <div class="match-reason">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Aligned availability</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">
+                        <i class="fas fa-user-plus"></i> Connect as Mentee
+                    </button>
+                </div>
+                
+                <div class="cards-grid">
+                    <!-- Mentorship Request Cards -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Mentorship Request</h3>
+                            <p class="card-subtitle">From: Michael Rodriguez</p>
+                            <span class="status-badge status-pending">Pending Review</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-info">
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <div class="info-label">Field</div>
+                                        <div>Financial Analysis</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <div class="info-label">Requested On</div>
+                                        <div>Oct 15, 2023</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-comment"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <div class="info-label">Message</div>
+                                        <div>"Looking for guidance on career transition from finance to fintech."</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline btn-sm">View Details</button>
+                            <div>
+                                <button class="btn btn-success btn-sm">Accept</button>
+                                <button class="btn btn-light btn-sm">Decline</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Active Mentorship</h3>
+                            <p class="card-subtitle">With: Priya Sharma</p>
+                            <span class="status-badge status-approved">Active</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-info">
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-calendar"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <div class="info-label">Next Session</div>
+                                        <div>Nov 10, 2023 • 3:00 PM</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <div class="info-label">Progress</div>
+                                        <div>4 sessions completed</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-bullseye"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <div class="info-label">Goal</div>
+                                        <div>Data Science career transition</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline btn-sm">View Progress</button>
+                            <button class="btn btn-primary btn-sm">Schedule Session</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recommended Mentor</h3>
+                            <p class="card-subtitle">David Kim - Marketing Director</p>
+                            <span class="status-badge status-open">Available</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-info">
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <div class="info-label">Company</div>
+                                        <div>BrandBoost Agency</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <div class="info-label">Expertise</div>
+                                        <div>Digital Marketing, Brand Strategy</div>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <div class="info-label">Availability</div>
+                                        <div>2 slots available this month</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tags">
+                                <span class="tag">SEO</span>
+                                <span class="tag">Content Strategy</span>
+                                <span class="tag">Social Media</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline btn-sm">View Profile</button>
+                            <button class="btn btn-primary btn-sm">Request Mentorship</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Schedule Mentorship Sessions -->
+            <div class="section-header">
+                <h2>Schedule Mentorship Sessions</h2>
+                <button class="btn btn-primary" id="new-session-btn">
+                    <i class="fas fa-plus"></i> New Session
+                </button>
+            </div>
+            
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="btn btn-light">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <h3>November 2023</h3>
+                    <button class="btn btn-light">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="calendar-grid">
+                    <div class="calendar-day">Sun</div>
+                    <div class="calendar-day">Mon</div>
+                    <div class="calendar-day">Tue</div>
+                    <div class="calendar-day">Wed</div>
+                    <div class="calendar-day">Thu</div>
+                    <div class="calendar-day">Fri</div>
+                    <div class="calendar-day">Sat</div>
+                    <!-- Calendar dates will be populated by JavaScript -->
+                    <div id="calendar-dates"></div>
+                </div>
+                
+                <div class="time-slots" id="time-slots">
+                    <div class="time-slot">9:00 AM - 10:00 AM</div>
+                    <div class="time-slot">10:30 AM - 11:30 AM</div>
+                    <div class="time-slot">1:00 PM - 2:00 PM</div>
+                    <div class="time-slot">3:00 PM - 4:00 PM</div>
+                    <div class="time-slot">5:00 PM - 6:00 PM</div>
+                    <div class="time-slot">7:00 PM - 8:00 PM</div>
+                </div>
+                
+                <div class="form-actions" style="margin-top: 1.5rem;">
+                    <button class="btn btn-light">Cancel</button>
+                    <button class="btn btn-primary">Schedule Session</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Jobs Tab -->
+        <div id="jobs-tab" class="tab-content">
+            <!-- Job Posting Form -->
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fas fa-briefcase"></i> Post a Job Opportunity</h2>
+                    <p>Share job openings at your company with the alumni community.</p>
+                </div>
+                
+                <form id="job-posting-form">
+                    <div class="job-form-grid">
+                        <div class="form-group">
+                            <label for="job-title" class="form-label">Job Title *</label>
+                            <input type="text" id="job-title" class="form-control" placeholder="e.g., Senior Software Engineer" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-company" class="form-label">Company Name *</label>
+                            <input type="text" id="job-company" class="form-control" placeholder="e.g., TechCorp Inc." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-location" class="form-label">Location *</label>
+                            <input type="text" id="job-location" class="form-control" placeholder="e.g., San Francisco, CA or Remote" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-type" class="form-label">Job Type *</label>
+                            <select id="job-type" class="form-control" required>
+                                <option value="">Select job type</option>
+                                <option value="full-time">Full-time</option>
+                                <option value="part-time">Part-time</option>
+                                <option value="contract">Contract</option>
+                                <option value="internship">Internship</option>
+                                <option value="remote">Remote</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-industry" class="form-label">Industry *</label>
+                            <select id="job-industry" class="form-control" required>
+                                <option value="">Select industry</option>
+                                <option value="technology">Technology</option>
+                                <option value="finance">Finance</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="education">Education</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="retail">Retail</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-salary" class="form-label">Salary Range</label>
+                            <input type="text" id="job-salary" class="form-control" placeholder="e.g., $100,000 - $130,000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="job-description" class="form-label">Job Description *</label>
+                        <textarea id="job-description" class="form-control" rows="6" placeholder="Describe the role, responsibilities, and requirements..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="job-requirements" class="form-label">Requirements</label>
+                        <textarea id="job-requirements" class="form-control" rows="4" placeholder="List required skills, experience, and qualifications..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="job-benefits" class="form-label">Benefits</label>
+                        <textarea id="job-benefits" class="form-control" rows="3" placeholder="List company benefits..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-contact" class="form-label">Contact Email *</label>
+                            <input type="email" id="job-contact" class="form-control" placeholder="contact@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-deadline" class="form-label">Application Deadline</label>
+                            <input type="date" id="job-deadline" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="offer-referral" checked>
+                            <label for="offer-referral">I'm willing to provide referrals for qualified candidates</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-light" id="cancel-job">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit for Approval
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Job Listings -->
+            <div class="section-header">
+                <h2>Available Opportunities</h2>
+                <div>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-search"></i> Search Jobs
+                    </button>
+                </div>
+            </div>
+            
+            <div class="cards-grid">
+                <!-- Job Cards -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Senior Software Engineer</h3>
+                        <p class="card-subtitle">TechCorp Inc. • Posted by Alex Johnson</p>
+                        <div class="tags">
+                            <span class="tag">Full-time</span>
+                            <span class="tag">Remote</span>
+                            <span class="tag">$120k - $150k</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Location</div>
+                                    <div>San Francisco, CA or Remote</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Posted</div>
+                                    <div>5 days ago</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Experience</div>
+                                    <div>5+ years</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Looking for an experienced software engineer to join our core platform team. Must have experience with React, Node.js, and cloud services.</p>
+                        <div class="tags" style="margin-top: 1rem;">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">AWS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="status-badge status-approved">Approved</span>
+                        <div>
+                            <button class="btn btn-outline btn-sm">View Details</button>
+                            <button class="btn btn-primary btn-sm">Apply Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Marketing Intern</h3>
+                        <p class="card-subtitle">BrandBoost Agency • Posted by David Kim</p>
+                        <div class="tags">
+                            <span class="tag">Internship</span>
+                            <span class="tag">On-site</span>
+                            <span class="tag">Paid</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Location</div>
+                                    <div>Los Angeles, CA</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Posted</div>
+                                    <div>2 days ago</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">For</div>
+                                    <div>Current Students</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Summer internship for marketing students interested in digital marketing, social media strategy, and content creation.</p>
+                        <div class="tags" style="margin-top: 1rem;">
+                            <span class="tag">Marketing</span>
+                            <span class="tag">Social Media</span>
+                            <span class="tag">Content Creation</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="status-badge status-pending">Pending Approval</span>
+                        <div>
+                            <button class="btn btn-outline btn-sm">View Details</button>
+                            <button class="btn btn-primary btn-sm" disabled>Apply</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Data Science Lead</h3>
+                        <p class="card-subtitle">DataWorks Inc. • Posted by Priya Sharma</p>
+                        <div class="tags">
+                            <span class="tag">Full-time</span>
+                            <span class="tag">Hybrid</span>
+                            <span class="tag">$140k - $180k</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Location</div>
+                                    <div>Austin, TX</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Posted</div>
+                                    <div>1 week ago</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Experience</div>
+                                    <div>7+ years</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Lead our data science team in developing machine learning models for predictive analytics in healthcare.</p>
+                        <div class="tags" style="margin-top: 1rem;">
+                            <span class="tag">Python</span>
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">TensorFlow</span>
+                            <span class="tag">SQL</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="status-badge status-approved">Approved</span>
+                        <div>
+                            <button class="btn btn-outline btn-sm">View Details</button>
+                            <button class="btn btn-primary btn-sm">Request Referral</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Admin Approval Section -->
+            <div class="section-header">
+                <h2>Jobs Pending Approval <span class="status-badge status-pending">3</span></h2>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Financial Analyst</h3>
+                        <p class="card-subtitle">Global Finance Group • Posted by Michael Rodriguez</p>
+                        <span class="status-badge status-pending">Awaiting Review</span>
+                    </div>
+                    <div class="card-body">
+                        <p>Junior financial analyst position focusing on investment analysis and portfolio management.</p>
+                        <div class="card-info" style="margin-top: 1rem;">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Posted By</div>
+                                    <div>Michael Rodriguez (Class of 2012)</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Submitted</div>
+                                    <div>Oct 20, 2023</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-outline btn-sm">Preview</button>
+                        <div>
+                            <button class="btn btn-success btn-sm">Approve</button>
+                            <button class="btn btn-light btn-sm">Reject</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Events Tab -->
+        <div id="events-tab" class="tab-content">
+            <!-- Event Categories -->
+            <div class="event-categories">
+                <div class="event-category active" data-category="all">All Events</div>
+                <div class="event-category" data-category="upcoming">Upcoming</div>
+                <div class="event-category" data-category="past">Past Events</div>
+                <div class="event-category" data-category="reunion">Reunions</div>
+                <div class="event-category" data-category="webinar">Webinars</div>
+                <div class="event-category" data-category="networking">Networking</div>
+            </div>
+            
+            <!-- Event Listings -->
+            <div class="section-header">
+                <h2>Upcoming Events</h2>
+                <button class="btn btn-primary" id="create-event-btn">
+                    <i class="fas fa-plus"></i> Create Event
+                </button>
+            </div>
+            
+            <div class="cards-grid">
+                <!-- Event Cards -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Annual Alumni Reunion 2023</h3>
+                        <p class="card-subtitle">Class of 2010-2020 Reunion</p>
+                        <div class="tags">
+                            <span class="tag">Reunion</span>
+                            <span class="tag">In-person</span>
+                            <span class="tag">Networking</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Date & Time</div>
+                                    <div>November 25, 2023 • 6:00 PM - 10:00 PM</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Venue</div>
+                                    <div>Grand Hotel, San Francisco</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Attendees</div>
+                                    <div>85 registered • 120 interested</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Join us for our annual alumni reunion! Reconnect with old friends, network with fellow alumni, and celebrate our shared experiences.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="status-badge status-open">Registration Open</span>
+                        <button class="btn btn-primary btn-sm">Register Now</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Tech Industry Insights Webinar</h3>
+                        <p class="card-subtitle">AI & Machine Learning Trends</p>
+                        <div class="tags">
+                            <span class="tag">Webinar</span>
+                            <span class="tag">Virtual</span>
+                            <span class="tag">Career</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Date & Time</div>
+                                    <div>November 30, 2023 • 4:00 PM - 5:30 PM PST</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Platform</div>
+                                    <div>Zoom Webinar</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Speaker</div>
+                                    <div>Sarah Chen (Product Manager, Innovate Labs)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Join Sarah Chen as she shares insights on the latest trends in AI and machine learning, and how they're transforming industries.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="status-badge status-open">Registration Open</span>
+                        <button class="btn btn-primary btn-sm">Register Now</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Startup Networking Mixer</h3>
+                        <p class="card-subtitle">Connecting Entrepreneurs & Investors</p>
+                        <div class="tags">
+                            <span class="tag">Networking</span>
+                            <span class="tag">In-person</span>
+                            <span class="tag">Entrepreneurship</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Date & Time</div>
+                                    <div>December 5, 2023 • 7:00 PM - 9:00 PM</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Venue</div>
+                                    <div>Innovation Hub, Silicon Valley</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Capacity</div>
+                                    <div>50 attendees max</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Connect with fellow alumni entrepreneurs and investors in the startup ecosystem. Perfect for founders seeking funding or mentorship.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="status-badge status-open">Limited Spots</span>
+                        <button class="btn btn-primary btn-sm">Register Now</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Finance & Investment Seminar</h3>
+                        <p class="card-subtitle">Investment Strategies for 2024</p>
+                        <div class="tags">
+                            <span class="tag">Seminar</span>
+                            <span class="tag">Hybrid</span>
+                            <span class="tag">Finance</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Date & Time</div>
+                                    <div>December 12, 2023 • 6:00 PM - 8:00 PM EST</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Venue</div>
+                                    <div>Financial District, NYC (Also streamed online)</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Speaker</div>
+                                    <div>James Taylor (Investment Banker, Goldman Sachs)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Learn about investment strategies and market outlook for 2024 from industry experts. Perfect for finance professionals and individual investors.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="status-badge status-open">Registration Open</span>
+                        <button class="btn btn-primary btn-sm">Register Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Past Events -->
+            <div class="section-header">
+                <h2>Past Events</h2>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Career Fair 2023</h3>
+                        <p class="card-subtitle">Virtual Career Expo</p>
+                        <div class="tags">
+                            <span class="tag">Career</span>
+                            <span class="tag">Virtual</span>
+                            <span class="tag">Completed</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Date</div>
+                                    <div>October 15, 2023</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Participants</div>
+                                    <div>24 companies • 350+ attendees</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Success Rate</div>
+                                    <div>45+ interviews scheduled</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Our annual virtual career fair connected alumni with top companies across various industries.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="status-badge status-closed">Event Ended</span>
+                        <button class="btn btn-outline btn-sm">View Recap</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Event Registration Tab -->
+        <div id="event-registration-tab" class="tab-content">
+            <!-- Registration Steps -->
+            <div class="registration-steps">
+                <div class="step active">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Event Details</div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Registration</div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+            </div>
+            
+            <!-- Event Details -->
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fas fa-calendar-check"></i> Event Registration</h2>
+                    <p>Register for "Annual Alumni Reunion 2023"</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 2rem;">
+                    <div class="card-body">
+                        <div class="card-info">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Date & Time</div>
+                                    <div>Saturday, November 25, 2023<br>6:00 PM - 10:00 PM PST</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Venue</div>
+                                    <div>Grand Hotel<br>123 Main Street, San Francisco, CA 94105</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-tag"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Ticket Price</div>
+                                    <div>$75 per person (Includes dinner and drinks)</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="info-text">
+                                    <div class="info-label">Available Spots</div>
+                                    <div>35 out of 120 spots remaining</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Registration Form -->
+                <form id="event-registration-form">
+                    <div class="form-section">
+                        <h3>Attendee Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-first-name" class="form-label">First Name *</label>
+                                <input type="text" id="reg-first-name" class="form-control" value="Alex" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-last-name" class="form-label">Last Name *</label>
+                                <input type="text" id="reg-last-name" class="form-control" value="Johnson" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-email" class="form-label">Email Address *</label>
+                                <input type="email" id="reg-email" class="form-control" value="alex.johnson@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-phone" class="form-label">Phone Number</label>
+                                <input type="tel" id="reg-phone" class="form-control" value="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-batch" class="form-label">Graduation Year *</label>
+                            <select id="reg-batch" class="form-control" required>
+                                <option value="2015" selected>2015</option>
+                                <!-- Options populated by JavaScript -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Additional Guests</h3>
+                        <div class="form-group">
+                            <label for="guest-count" class="form-label">Number of Additional Guests</label>
+                            <select id="guest-count" class="form-control">
+                                <option value="0" selected>0</option>
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                            </select>
+                        </div>
+                        
+                        <div id="guest-fields" style="display: none; margin-top: 1.5rem;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="guest1-name" class="form-label">Guest 1 Name</label>
+                                    <input type="text" id="guest1-name" class="form-control" placeholder="Guest name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="guest1-meal" class="form-label">Meal Preference</label>
+                                    <select id="guest1-meal" class="form-control">
+                                        <option value="regular">Regular</option>
+                                        <option value="vegetarian">Vegetarian</option>
+                                        <option value="vegan">Vegan</option>
+                                        <option value="gluten-free">Gluten-Free</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Preferences & Special Requirements</h3>
+                        <div class="form-group">
+                            <label for="meal-preference" class="form-label">Your Meal Preference</label>
+                            <select id="meal-preference" class="form-control">
+                                <option value="regular">Regular</option>
+                                <option value="vegetarian" selected>Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                                <option value="gluten-free">Gluten-Free</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="special-requirements" class="form-label">Special Requirements</label>
+                            <textarea id="special-requirements" class="form-control" placeholder="Any dietary restrictions, accessibility needs, or other special requirements..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="receive-updates" checked>
+                                <label for="receive-updates">Receive event updates and reminders via email</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="share-contact">
+                                <label for="share-contact">Share my contact information with other attendees</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Payment Information</h3>
+                        <div class="card" style="margin-bottom: 1.5rem;">
+                            <div class="card-body">
+                                <div class="card-info">
+                                    <div class="info-item">
+                                        <div class="info-text">
+                                            <div class="info-label">Ticket Price (1 person)</div>
+                                            <div>$75.00</div>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-text">
+                                            <div class="info-label">Additional Guests</div>
+                                            <div id="guest-price">$0.00</div>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-text">
+                                            <div class="info-label" style="font-weight: 600; font-size: 1.1rem;">Total Amount</div>
+                                            <div id="total-price" style="font-weight: 600; font-size: 1.1rem;">$75.00</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="payment-method" class="form-label">Payment Method *</label>
+                                <select id="payment-method" class="form-control" required>
+                                    <option value="">Select payment method</option>
+                                    <option value="credit-card">Credit/Debit Card</option>
+                                    <option value="paypal">PayPal</option>
+                                    <option value="bank-transfer">Bank Transfer</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="credit-card-fields" style="display: none; margin-top: 1.5rem;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card-number" class="form-label">Card Number</label>
+                                    <input type="text" id="card-number" class="form-control" placeholder="1234 5678 9012 3456">
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-expiry" class="form-label">Expiry Date</label>
+                                    <input type="text" id="card-expiry" class="form-control" placeholder="MM/YY">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card-cvv" class="form-label">CVV</label>
+                                    <input type="text" id="card-cvv" class="form-control" placeholder="123">
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-name" class="form-label">Name on Card</label>
+                                    <input type="text" id="card-name" class="form-control" placeholder="Alex Johnson">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-light" id="cancel-registration">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check-circle"></i> Complete Registration
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- RSVP Confirmation Modal -->
+            <div class="modal" id="rsvp-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Registration Successful!</h3>
+                        <button class="modal-close" id="close-modal">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <div style="font-size: 4rem; color: var(--success); margin-bottom: 1rem;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3 style="color: var(--primary); margin-bottom: 1rem;">You're Registered!</h3>
+                            <p>Thank you for registering for the Annual Alumni Reunion 2023.</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="card-info">
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fas fa-calendar"></i>
+                                        </div>
+                                        <div class="info-text">
+                                            <div class="info-label">Event</div>
+                                            <div>Annual Alumni Reunion 2023</div>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fas fa-ticket-alt"></i>
+                                        </div>
+                                        <div class="info-text">
+                                            <div class="info-label">Confirmation #</div>
+                                            <div>EVT-2023-ALUM-0852</div>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div class="info-text">
+                                            <div class="info-label">Attendee(s)</div>
+                                            <div>Alex Johnson (1 guest)</div>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                        <div class="info-text">
+                                            <div class="info-label">Confirmation Email</div>
+                                            <div>Sent to alex.johnson@email.com</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <h4>Next Steps:</h4>
+                            <ul style="padding-left: 1.5rem; margin-top: 0.5rem;">
+                                <li>Check your email for the confirmation and ticket</li>
+                                <li>Add the event to your calendar</li>
+                                <li>You'll receive a reminder 3 days before the event</li>
+                                <li>Bring your confirmation QR code to check-in</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-light" id="close-modal-btn">Close</button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-calendar-plus"></i> Add to Calendar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms & Conditions</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#help">Help Center</a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 AlumoraX Alumni Network. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const userAvatar = document.getElementById('user-avatar');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        // Mentorship Tab Elements
+        const mentorOption = document.getElementById('mentor-option');
+        const menteeOption = document.getElementById('mentee-option');
+        const registrationType = document.getElementById('registration-type');
+        const mentorshipForm = document.getElementById('mentorship-registration-form');
+        const calendarDates = document.getElementById('calendar-dates');
+        const timeSlots = document.querySelectorAll('.time-slot');
+        
+        // Jobs Tab Elements
+        const jobPostingForm = document.getElementById('job-posting-form');
+        
+        // Events Tab Elements
+        const eventCategories = document.querySelectorAll('.event-category');
+        
+        // Event Registration Tab Elements
+        const guestCount = document.getElementById('guest-count');
+        const guestFields = document.getElementById('guest-fields');
+        const guestPrice = document.getElementById('guest-price');
+        const totalPrice = document.getElementById('total-price');
+        const paymentMethod = document.getElementById('payment-method');
+        const creditCardFields = document.getElementById('credit-card-fields');
+        const eventRegistrationForm = document.getElementById('event-registration-form');
+        const rsvpModal = document.getElementById('rsvp-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const closeModal = document.getElementById('close-modal');
+        
+        // User Dropdown
+        userAvatar.addEventListener('click', () => {
+            dropdownMenu.classList.toggle('show');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!userAvatar.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                dropdownMenu.classList.remove('show');
+            }
+        });
+        
+        // Tab Navigation
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show active tab content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabId}-tab`) {
+                        content.classList.add('active');
+                    }
+                });
+                
+                // Initialize calendar if on mentorship tab
+                if (tabId === 'mentorship') {
+                    initializeCalendar();
+                }
+                
+                // Initialize batch years if on event registration tab
+                if (tabId === 'event-registration') {
+                    initializeBatchYears();
+                }
+            });
+        });
+        
+        // Mentorship Registration Type Selection
+        mentorOption.addEventListener('click', () => {
+            mentorOption.classList.add('selected');
+            menteeOption.classList.remove('selected');
+            registrationType.value = 'mentor';
+        });
+        
+        menteeOption.addEventListener('click', () => {
+            menteeOption.classList.add('selected');
+            mentorOption.classList.remove('selected');
+            registrationType.value = 'mentee';
+        });
+        
+        // Mentorship Form Submission
+        mentorshipForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const type = registrationType.value;
+            const field = document.getElementById('mentor-field').value;
+            const experience = document.getElementById('mentor-experience').value;
+            const expertise = document.getElementById('mentor-expertise').value;
+            
+            // Simulate form submission
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert(`Successfully registered as a ${type}! Your registration is now pending approval.`);
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Register for Mentorship';
+                submitBtn.disabled = false;
+                mentorshipForm.reset();
+                mentorOption.click();
+            }, 1500);
+        });
+        
+        // Initialize Calendar
+        function initializeCalendar() {
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            
+            // Get first day of month
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            
+            // Get days in month
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            // Clear previous dates
+            calendarDates.innerHTML = '';
+            
+            // Add empty cells for days before first day of month
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-date disabled';
+                emptyCell.textContent = '';
+                calendarDates.appendChild(emptyCell);
+            }
+            
+            // Add date cells
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dateCell = document.createElement('div');
+                dateCell.className = 'calendar-date';
+                dateCell.textContent = i;
+                
+                // Mark today
+                if (i === today.getDate() && currentMonth === today.getMonth()) {
+                    dateCell.classList.add('selected');
+                }
+                
+                // Mark dates with events (example: 10th, 15th, 22nd)
+                if ([10, 15, 22].includes(i)) {
+                    dateCell.classList.add('has-event');
+                }
+                
+                // Add click event
+                dateCell.addEventListener('click', () => {
+                    // Remove selected from all dates
+                    document.querySelectorAll('.calendar-date').forEach(d => {
+                        d.classList.remove('selected');
+                    });
+                    
+                    // Add selected to clicked date
+                    dateCell.classList.add('selected');
+                });
+                
+                calendarDates.appendChild(dateCell);
+            }
+        }
+        
+        // Time Slot Selection
+        timeSlots.forEach(slot => {
+            slot.addEventListener('click', () => {
+                // Remove selected from all slots
+                timeSlots.forEach(s => {
+                    s.classList.remove('selected');
+                });
+                
+                // Add selected to clicked slot
+                slot.classList.add('selected');
+            });
+        });
+        
+        // Job Posting Form Submission
+        jobPostingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const jobTitle = document.getElementById('job-title').value;
+            const company = document.getElementById('job-company').value;
+            
+            // Simulate form submission
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert(`Job posting for "${jobTitle}" at ${company} submitted for admin approval. You'll be notified once it's approved.`);
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit for Approval';
+                submitBtn.disabled = false;
+                jobPostingForm.reset();
+            }, 1500);
+        });
+        
+        // Event Category Filtering
+        eventCategories.forEach(category => {
+            category.addEventListener('click', () => {
+                // Remove active from all categories
+                eventCategories.forEach(c => c.classList.remove('active'));
+                
+                // Add active to clicked category
+                category.classList.add('active');
+                
+                const categoryType = category.getAttribute('data-category');
+                
+                // In a real app, this would filter events
+                console.log(`Filtering events by: ${categoryType}`);
+            });
+        });
+        
+        // Guest Count Change
+        guestCount.addEventListener('change', () => {
+            const count = parseInt(guestCount.value);
+            const ticketPrice = 75;
+            
+            // Show/hide guest fields
+            if (count > 0) {
+                guestFields.style.display = 'block';
+                
+                // Update guest fields based on count
+                let guestFieldsHTML = '';
+                for (let i = 1; i <= count; i++) {
+                    guestFieldsHTML += `
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guest${i}-name" class="form-label">Guest ${i} Name</label>
+                                <input type="text" id="guest${i}-name" class="form-control" placeholder="Guest name">
+                            </div>
+                            <div class="form-group">
+                                <label for="guest${i}-meal" class="form-label">Meal Preference</label>
+                                <select id="guest${i}-meal" class="form-control">
+                                    <option value="regular">Regular</option>
+                                    <option value="vegetarian">Vegetarian</option>
+                                    <option value="vegan">Vegan</option>
+                                    <option value="gluten-free">Gluten-Free</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                }
+                guestFields.innerHTML = guestFieldsHTML;
+            } else {
+                guestFields.style.display = 'none';
+            }
+            
+            // Update prices
+            const guestTotal = count * ticketPrice;
+            const total = ticketPrice + guestTotal;
+            
+            guestPrice.textContent = `$${guestTotal.toFixed(2)}`;
+            totalPrice.textContent = `$${total.toFixed(2)}`;
+        });
+        
+        // Payment Method Change
+        paymentMethod.addEventListener('change', () => {
+            const method = paymentMethod.value;
+            
+            if (method === 'credit-card') {
+                creditCardFields.style.display = 'block';
+            } else {
+                creditCardFields.style.display = 'none';
+            }
+        });
+        
+        // Initialize Batch Years
+        function initializeBatchYears() {
+            const batchSelect = document.getElementById('reg-batch');
+            const currentYear = new Date().getFullYear();
+            
+            // Clear existing options except the first one
+            while (batchSelect.options.length > 1) {
+                batchSelect.remove(1);
+            }
+            
+            // Add years from 1970 to current year
+            for (let year = 1970; year <= currentYear; year++) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                batchSelect.appendChild(option);
+            }
+            
+            // Set default to 2015
+            batchSelect.value = '2015';
+        }
+        
+        // Event Registration Form Submission
+        eventRegistrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simulate form submission
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Show success modal
+                rsvpModal.classList.add('active');
+                submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Complete Registration';
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+        
+        // Close Modal
+        closeModalBtn.addEventListener('click', () => {
+            rsvpModal.classList.remove('active');
+        });
+        
+        closeModal.addEventListener('click', () => {
+            rsvpModal.classList.remove('active');
+        });
+        
+        // Close modal when clicking outside
+        rsvpModal.addEventListener('click', (e) => {
+            if (e.target === rsvpModal) {
+                rsvpModal.classList.remove('active');
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeCalendar();
+            initializeBatchYears();
+        });
+    </script>
+</body>
+</html>
